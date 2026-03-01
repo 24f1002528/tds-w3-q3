@@ -1,0 +1,31 @@
+name: Daily Commit Workflow
+
+# Trigger the workflow once per day and allow manual testing
+on:
+  schedule:
+    - cron: "0 9 * * *"   # Runs every day at 9:00 AM UTC
+  workflow_dispatch:       # Allows you to run manually without waiting
+
+jobs:
+  daily-update:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout the repository
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      # Step 2: Update a file with your email in the step name
+      - name: Update file with 24f1002528@ds.study.iitm.ac.in
+        run: |
+          # Append today's date to daily_update.txt (creates file if it doesn't exist)
+          echo "Daily update $(date)" >> daily_update.txt
+
+          # Configure git with your email
+          git config user.name "DevSync Bot"
+          git config user.email "24f1002528@ds.study.iitm.ac.in"
+
+          # Add changes, commit, and push
+          git add daily_update.txt
+          git commit -m "Automated daily update"
+          git push
